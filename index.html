@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國字雙胞胎大冒險｜三年級形近字互動練習網</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="btn-home" role="button" tabindex="0" aria-label="回到首頁">
+        <div class="brand-badge">字</div>
+        <div class="brand-text">
+          <h1>國字雙胞胎大冒險</h1>
+          <p>國小三年級｜低年級形近字辨認練習網</p>
+        </div>
+      </div>
+
+      <div class="header-stats">
+        <div class="stat-pill" title="累積星星數">
+          <span class="stat-icon">⭐</span>
+          <span id="total-stars">0</span>
+          <span class="stat-label">星星</span>
+        </div>
+        <div class="stat-pill" title="目前連對題數">
+          <span class="stat-icon">🔥</span>
+          <span id="best-streak">0</span>
+          <span class="stat-label">最高連對</span>
+        </div>
+        <button id="btn-tts-toggle" class="icon-btn" type="button" aria-pressed="true" title="開啟或關閉語音朗讀">
+          <span id="tts-icon">🔊</span>
+          <span class="tts-text">語音開</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="功能選單">
+      <button class="nav-tab active" data-view="home" type="button">🏠 首頁總覽</button>
+      <button class="nav-tab" data-view="gallery" type="button">🔍 字形比對館</button>
+      <button class="nav-tab" data-view="quiz" type="button">🎯 選字填空</button>
+      <button class="nav-tab" data-view="detective" type="button">🕵️ 錯字小偵探</button>
+      <button class="nav-tab" data-view="match" type="button">🧩 詞語連連看</button>
+      <button class="nav-tab" data-view="notebook" type="button">
+        📓 錯題複習
+        <span class="badge-count" id="notebook-count" hidden>0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <!-- 首頁總覽 -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="grade-chip">🎒 適合國小三年級復習一、二年級國字</span>
+          <h2>火眼金睛！分清楚長得很像的國字雙胞胎</h2>
+          <p>
+            「己、已、巳」哪裡不一樣？「在」和「再」什麼時候用？
+            透過放大鏡比對、情境填空、找錯字偵探和詞語配對，一次記牢低年級最容易寫錯的形近字！
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-goto="quiz" type="button">🚀 開始選字大挑戰</button>
+            <button class="btn btn-secondary btn-lg" data-goto="gallery" type="button">🔍 先去字形比對館</button>
+          </div>
+        </div>
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="showcase-pair">
+            <div class="mizi-card mini">
+              <div class="mizi-grid"><span class="char">土</span></div>
+              <span class="pinyin">ㄊㄨˇ</span>
+              <span class="tag">上短下長</span>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="mizi-card mini">
+              <div class="mizi-grid"><span class="char">士</span></div>
+              <span class="pinyin">ㄕˋ</span>
+              <span class="tag">上長下短</span>
+            </div>
+          </div>
+          <p class="showcase-caption">記口訣：泥土踩腳下（底長），戰士肩膀寬（上長）！</p>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <article class="mode-card mode-gallery" data-goto="gallery">
+          <div class="mode-emoji">🔍</div>
+          <h3>字形比對館</h3>
+          <p>用九宮格放大鏡把雙胞胎國字排排站，聽發音、看口訣、記詞語。</p>
+          <span class="mode-link">進入學習 →</span>
+        </article>
+
+        <article class="mode-card mode-quiz" data-goto="quiz">
+          <div class="mode-emoji">🎯</div>
+          <h3>選字填空大挑戰</h3>
+          <p>讀一讀生活短句，選出正確的國字填進空格，累積連對星星！</p>
+          <span class="mode-link">開始挑戰 →</span>
+        </article>
+
+        <article class="mode-card mode-detective" data-goto="detective">
+          <div class="mode-emoji">🕵️</div>
+          <h3>錯字小偵探</h3>
+          <p>句子裡偷偷躲了一個寫錯的雙胞胎國字，快點把它抓出來改正！</p>
+          <span class="mode-link">出發辦案 →</span>
+        </article>
+
+        <article class="mode-card mode-match" data-goto="match">
+          <div class="mode-emoji">🧩</div>
+          <h3>詞語連連看</h3>
+          <p>把同家族的形近字和正確的詞語配對起來，訓練反應與詞彙力！</p>
+          <span class="mode-link">開始配對 →</span>
+        </article>
+      </div>
+
+      <section class="progress-panel">
+        <div class="panel-header">
+          <h3>🏆 我的學習進度</h3>
+          <button id="btn-reset-progress" class="btn-text-danger" type="button">重設紀錄</button>
+        </div>
+        <div class="progress-summary">
+          <div class="progress-box">
+            <span class="p-num" id="stat-answered">0</span>
+            <span class="p-lbl">累計答題</span>
+          </div>
+          <div class="progress-box">
+            <span class="p-num" id="stat-accuracy">0%</span>
+            <span class="p-lbl">平均正確率</span>
+          </div>
+          <div class="progress-box">
+            <span class="p-num" id="stat-families">0 / 0</span>
+            <span class="p-lbl">已瀏覽字族</span>
+          </div>
+          <div class="progress-box">
+            <span class="p-num" id="stat-notebook">0</span>
+            <span class="p-lbl">待複習錯題</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- 字形比對館 -->
+    <section id="view-gallery" class="view">
+      <div class="section-head">
+        <div>
+          <h2>🔍 字形比對館</h2>
+          <p>點選任何一組字族，把雙胞胎國字放進米字格仔細觀察差異！</p>
+        </div>
+        <div class="filter-chips" id="gallery-filters"></div>
+      </div>
+
+      <div class="gallery-layout">
+        <aside class="family-list" id="family-list" aria-label="形近字字族清單"></aside>
+        <div class="family-detail" id="family-detail"></div>
+      </div>
+    </section>
+
+    <!-- 選字填空 -->
+    <section id="view-quiz" class="view">
+      <div id="quiz-setup" class="setup-panel">
+        <h2>🎯 選字填空大挑戰</h2>
+        <p>選擇想練習的主題關卡和題數，準備好就出發吧！</p>
+
+        <div class="setup-group">
+          <label class="setup-label">1. 選擇練習主題</label>
+          <div class="category-grid" id="quiz-category-grid"></div>
+        </div>
+
+        <div class="setup-group">
+          <label class="setup-label">2. 選擇題數</label>
+          <div class="count-pills" id="quiz-count-pills">
+            <button class="pill active" data-count="5" type="button">5 題（暖身）</button>
+            <button class="pill" data-count="10" type="button">10 題（標準）</button>
+            <button class="pill" data-count="15" type="button">15 題（高手）</button>
+          </div>
+        </div>
+
+        <button id="btn-start-quiz" class="btn btn-primary btn-lg" type="button">開始作答 ✨</button>
+      </div>
+
+      <div id="quiz-stage" class="game-stage" hidden>
+        <div class="stage-topbar">
+          <button id="btn-quiz-back" class="btn btn-ghost" type="button">← 換主題</button>
+          <div class="progress-track">
+            <div class="progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <div class="stage-meta">
+            <span id="quiz-counter">1 / 10</span>
+            <span class="streak-chip" id="quiz-streak">🔥 0</span>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-tags">
+            <span class="q-cat-tag" id="quiz-cat-tag"></span>
+            <span class="q-grade-tag" id="quiz-grade-tag"></span>
+          </div>
+
+          <div class="sentence-box" id="quiz-sentence"></div>
+
+          <div class="question-tools">
+            <button id="btn-quiz-speak" class="btn btn-soft" type="button">🔊 聽句子</button>
+            <button id="btn-quiz-hint" class="btn btn-soft" type="button">💡 看小提示</button>
+          </div>
+
+          <div id="quiz-hint-box" class="hint-box" hidden></div>
+
+          <div class="options-grid" id="quiz-options"></div>
+
+          <div id="quiz-feedback" class="feedback-panel" hidden></div>
+        </div>
+      </div>
+
+      <div id="quiz-summary" class="summary-card" hidden></div>
+    </section>
+
+    <!-- 錯字小偵探 -->
+    <section id="view-detective" class="view">
+      <div id="detective-setup" class="setup-panel">
+        <h2>🕵️ 錯字小偵探</h2>
+        <p>每句話裡都有「1 個字」被粗心的小精靈換成了形近字，請找出它並選對正確的字！</p>
+        <div class="detective-rules">
+          <div class="rule-item"><span>1️⃣</span> 先讀一讀句子，點選句子裡<strong>寫錯的字</strong></div>
+          <div class="rule-item"><span>2️⃣</span> 再從下方選出<strong>正確的國字</strong></div>
+          <div class="rule-item"><span>3️⃣</span> 全部抓完可獲得偵探星星獎勵！</div>
+        </div>
+        <div class="setup-group">
+          <label class="setup-label">選擇任務題數</label>
+          <div class="count-pills" id="detective-count-pills">
+            <button class="pill active" data-count="5" type="button">5 案（實習偵探）</button>
+            <button class="pill" data-count="8" type="button">8 案（王牌偵探）</button>
+            <button class="pill" data-count="12" type="button">12 案（神探挑戰）</button>
+          </div>
+        </div>
+        <button id="btn-start-detective" class="btn btn-primary btn-lg" type="button">接下案件 🔍</button>
+      </div>
+
+      <div id="detective-stage" class="game-stage" hidden>
+        <div class="stage-topbar">
+          <button id="btn-detective-back" class="btn btn-ghost" type="button">← 回設定</button>
+          <div class="progress-track">
+            <div class="progress-fill" id="detective-progress-fill"></div>
+          </div>
+          <div class="stage-meta">
+            <span id="detective-counter">1 / 5</span>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <p class="detective-instruction" id="detective-step-label">步驟 1：請點選句子中寫錯的那一個字！</p>
+          <div class="detective-sentence" id="detective-sentence"></div>
+          <div class="question-tools">
+            <button id="btn-detective-speak" class="btn btn-soft" type="button">🔊 唸出句子</button>
+          </div>
+          <div id="detective-fix-area" class="fix-area" hidden>
+            <p class="fix-prompt">步驟 2：要把「<span id="detective-picked-char"></span>」改成哪一個字呢？</p>
+            <div class="options-grid" id="detective-options"></div>
+          </div>
+          <div id="detective-feedback" class="feedback-panel" hidden></div>
+        </div>
+      </div>
+
+      <div id="detective-summary" class="summary-card" hidden></div>
+    </section>
+
+    <!-- 詞語連連看 -->
+    <section id="view-match" class="view">
+      <div class="section-head">
+        <div>
+          <h2>🧩 詞語連連看</h2>
+          <p>先點左邊的國字，再點右邊對應的詞語空格，把每一組都配對成功！</p>
+        </div>
+        <div class="match-controls">
+          <span class="match-round-badge" id="match-round-badge">第 1 關</span>
+          <button id="btn-match-next" class="btn btn-secondary" type="button">換下一組題目 ↻</button>
+        </div>
+      </div>
+
+      <div class="match-stage">
+        <div class="match-status-bar">
+          <span>已配對：<strong id="match-solved-count">0</strong> / <strong id="match-total-count">4</strong></span>
+          <span>失誤次數：<strong id="match-mistakes">0</strong></span>
+        </div>
+        <div class="match-board">
+          <div class="match-column" id="match-left" aria-label="國字選項"></div>
+          <div class="match-column" id="match-right" aria-label="詞語空格"></div>
+        </div>
+        <div id="match-feedback" class="match-feedback" hidden></div>
+      </div>
+    </section>
+
+    <!-- 錯題複習本 -->
+    <section id="view-notebook" class="view">
+      <div class="section-head">
+        <div>
+          <h2>📓 我的錯題複習本</h2>
+          <p>把做錯的題目收進來，重新挑戰答對後就能把它從錯題本畢業喔！</p>
+        </div>
+        <div class="notebook-actions">
+          <button id="btn-practice-notebook" class="btn btn-primary" type="button">🎯 開始錯題重練</button>
+          <button id="btn-clear-notebook" class="btn btn-ghost" type="button">清空錯題本</button>
+        </div>
+      </div>
+      <div id="notebook-list" class="notebook-list"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>國小三年級國語形近字互動練習網｜搭配標準詞語、注音與記憶小口訣，每天練習 5 分鐘，不再寫錯字！</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
